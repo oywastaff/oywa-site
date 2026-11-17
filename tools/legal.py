@@ -30,7 +30,7 @@ PRIVACY = {
         "desc": "Informativa sulla privacy dell'app OYWA e del sito www.oywa.it: i dati dell'app restano sul tuo dispositivo, il sito non usa cookie e conta le visite in forma anonima.",
         "h1": "Informativa sulla privacy",
         # Data propria della pagina (prevale su UPDATED, comune alle pagine legali).
-        "updated": "Ultimo aggiornamento: 20 ottobre 2026",
+        "updated": "Ultimo aggiornamento: 17 novembre 2026",
         "intro": "Questa informativa spiega quali dati trattano l'app OYWA e il sito www.oywa.it, e come.",
         "summary": [
             ("attrazione", "phone", "I dati restano sul telefono", "Nessun server di OYWA, nessun account, nessun login."),
@@ -51,7 +51,7 @@ PRIVACY = {
              "<li><strong>App di navigazione.</strong> Quando scegli di aprire un luogo in Mappe, Google Maps o Waze, l'app passa le coordinate a quell'app. Da quel momento si applica la sua informativa.</li></ul>"
              "<p>OYWA non usa strumenti di analisi, pubblicità, crash reporting o tracciamento di terze parti.</p>"),
             ("posizione", "Posizione",
-             "<p>L'app può chiedere l'accesso alla posizione del dispositivo, solo mentre la usi, per compilare automaticamente città e paese quando aggiungi un nuovo luogo. La posizione non viene salvata né inviata a OYWA. Le coordinate vengono usate per la richiesta di geocodifica descritta al punto 3. Puoi negare il permesso in qualsiasi momento dalle impostazioni del telefono; le altre funzioni restano disponibili.</p>"),
+             "<p>L'app può chiedere l'accesso alla posizione del dispositivo, solo mentre la usi, per centrare la mappa iniziale sul punto in cui ti trovi e per compilare automaticamente città e paese quando aggiungi un nuovo luogo. La posizione non viene salvata né inviata a OYWA. Per centrare la mappa le coordinate restano sul dispositivo: i server delle mappe ricevono solo le richieste di immagini della zona visualizzata, come per qualunque altra parte della mappa. Per l'inserimento di un luogo le coordinate vengono usate per la richiesta di geocodifica descritta al punto 3. Puoi negare il permesso in qualsiasi momento dalle impostazioni del telefono; le altre funzioni restano disponibili.</p>"),
             ("permessi", "Permessi richiesti dall'app",
              "<ul><li><strong>Posizione (in uso):</strong> facoltativa, descritta al punto 4.</li>"
              "<li><strong>Rete (Internet):</strong> necessaria per la mappa, la ricerca dei luoghi e la geocodifica descritte al punto 3.</li>"
@@ -84,7 +84,7 @@ PRIVACY = {
         "desc": "Privacy policy of the OYWA app and of www.oywa.it: the app's data stays on your device, and the website uses no cookies and only counts visits anonymously.",
         "h1": "Privacy policy",
         # Data propria della pagina (prevale su UPDATED, comune alle pagine legali).
-        "updated": "Last updated: 20 October 2026",
+        "updated": "Last updated: 17 November 2026",
         "intro": "This policy explains what data the OYWA app and the www.oywa.it website process, and how.",
         "summary": [
             ("attrazione", "phone", "Your data stays on your phone", "No OYWA servers, no account, no login."),
@@ -105,7 +105,7 @@ PRIVACY = {
              "<li><strong>Navigation apps.</strong> When you choose to open a place in Apple Maps, Google Maps or Waze, the app passes the coordinates to that app. From then on, that app's privacy policy applies.</li></ul>"
              "<p>OYWA uses no third-party analytics, advertising, crash reporting or tracking tools.</p>"),
             ("posizione", "Location",
-             "<p>The app may ask for access to your device's location, only while you use it, to fill in the city and country automatically when you add a new place. The location is neither stored nor sent to OYWA. The coordinates are used for the geocoding request described in section 3. You can deny the permission at any time in your phone's settings; all other features remain available.</p>"),
+             "<p>The app may ask for access to your device's location, only while you use it, to centre the home map on where you are and to fill in the city and country automatically when you add a new place. The location is neither stored nor sent to OYWA. To centre the map, the coordinates stay on the device: the map servers only receive the requests for the images of the area shown, as for any other part of the map. When you add a place, the coordinates are used for the geocoding request described in section 3. You can deny the permission at any time in your phone's settings; all other features remain available.</p>"),
             ("permessi", "Permissions requested by the app",
              "<ul><li><strong>Location (while in use):</strong> optional, described in section 4.</li>"
              "<li><strong>Network (Internet):</strong> needed for the map, place search and geocoding described in section 3.</li>"
@@ -138,7 +138,7 @@ PRIVACY = {
         "desc": "Política de privacidad de la app OYWA y de www.oywa.it: los datos de la app se quedan en tu dispositivo y el sitio web no usa cookies y cuenta las visitas de forma anónima.",
         "h1": "Política de privacidad",
         # Data propria della pagina (prevale su UPDATED, comune alle pagine legali).
-        "updated": "Última actualización: 20 de octubre de 2026",
+        "updated": "Última actualización: 17 de noviembre de 2026",
         "intro": "Esta política explica qué datos tratan la app OYWA y el sitio web www.oywa.it, y cómo.",
         "summary": [
             ("attrazione", "phone", "Los datos se quedan en el teléfono", "Sin servidores de OYWA, sin cuenta, sin inicio de sesión."),
@@ -159,7 +159,7 @@ PRIVACY = {
              "<li><strong>Apps de navegación.</strong> Cuando eliges abrir un lugar en Mapas, Google Maps o Waze, la app pasa las coordenadas a esa app. A partir de ese momento se aplica su política de privacidad.</li></ul>"
              "<p>OYWA no usa herramientas de analítica, publicidad, informes de errores ni rastreo de terceros.</p>"),
             ("posizione", "Ubicación",
-             "<p>La app puede pedir acceso a la ubicación del dispositivo, solo mientras la usas, para rellenar automáticamente la ciudad y el país cuando añades un nuevo lugar. La ubicación no se guarda ni se envía a OYWA. Las coordenadas se usan para la solicitud de geocodificación descrita en el punto 3. Puedes denegar el permiso en cualquier momento en los ajustes del teléfono; las demás funciones siguen disponibles.</p>"),
+             "<p>La app puede pedir acceso a la ubicación del dispositivo, solo mientras la usas, para centrar el mapa inicial donde te encuentras y para rellenar automáticamente la ciudad y el país cuando añades un nuevo lugar. La ubicación no se guarda ni se envía a OYWA. Para centrar el mapa, las coordenadas se quedan en el dispositivo: los servidores de mapas solo reciben las solicitudes de imágenes de la zona mostrada, como para cualquier otra parte del mapa. Al añadir un lugar, las coordenadas se usan para la solicitud de geocodificación descrita en el punto 3. Puedes denegar el permiso en cualquier momento en los ajustes del teléfono; las demás funciones siguen disponibles.</p>"),
             ("permessi", "Permisos que solicita la app",
              "<ul><li><strong>Ubicación (durante el uso):</strong> opcional, descrita en el punto 4.</li>"
              "<li><strong>Red (Internet):</strong> necesaria para el mapa, la búsqueda de lugares y la geocodificación descritas en el punto 3.</li>"
@@ -192,7 +192,7 @@ PRIVACY = {
         "desc": "Política de privacidade do app OYWA e do site www.oywa.it: os dados do app ficam no seu dispositivo e o site não usa cookies e conta as visitas de forma anônima.",
         "h1": "Política de privacidade",
         # Data propria della pagina (prevale su UPDATED, comune alle pagine legali).
-        "updated": "Última atualização: 20 de outubro de 2026",
+        "updated": "Última atualização: 17 de novembro de 2026",
         "intro": "Esta política explica quais dados o app OYWA e o site www.oywa.it tratam, e como.",
         "summary": [
             ("attrazione", "phone", "Os dados ficam no celular", "Sem servidores do OYWA, sem conta, sem login."),
@@ -213,7 +213,7 @@ PRIVACY = {
              "<li><strong>Apps de navegação.</strong> Quando você escolhe abrir um lugar no Mapas, Google Maps ou Waze, o app passa as coordenadas para esse app. A partir daí vale a política de privacidade dele.</li></ul>"
              "<p>O OYWA não usa ferramentas de análise, publicidade, relatórios de falhas ou rastreamento de terceiros.</p>"),
             ("posizione", "Localização",
-             "<p>O app pode pedir acesso à localização do dispositivo, só enquanto você o usa, para preencher automaticamente a cidade e o país quando você adiciona um novo lugar. A localização não é salva nem enviada ao OYWA. As coordenadas são usadas para a solicitação de geocodificação descrita no item 3. Você pode negar a permissão a qualquer momento nos ajustes do celular; as outras funções continuam disponíveis.</p>"),
+             "<p>O app pode pedir acesso à localização do dispositivo, só enquanto você o usa, para centralizar o mapa inicial onde você está e para preencher automaticamente a cidade e o país quando você adiciona um novo lugar. A localização não é salva nem enviada ao OYWA. Para centralizar o mapa, as coordenadas ficam no dispositivo: os servidores de mapas só recebem os pedidos das imagens da área mostrada, como para qualquer outra parte do mapa. Ao adicionar um lugar, as coordenadas são usadas para a solicitação de geocodificação descrita no item 3. Você pode negar a permissão a qualquer momento nos ajustes do celular; as outras funções continuam disponíveis.</p>"),
             ("permessi", "Permissões solicitadas pelo app",
              "<ul><li><strong>Localização (durante o uso):</strong> opcional, descrita no item 4.</li>"
              "<li><strong>Rede (Internet):</strong> necessária para o mapa, a busca de lugares e a geocodificação descritas no item 3.</li>"
