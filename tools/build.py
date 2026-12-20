@@ -33,7 +33,7 @@ def tiktok(lang):
 
 TIKTOK_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.3v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7a4.6 4.6 0 0 1-4.4-4.7z"/></svg>'
 ASSET_VERSION = "9"
-LASTMOD = "2026-11-17"
+LASTMOD = "2026-12-20"
 
 ICONS = {
     "check": '<path d="M5 12l5 5L20 7"/>',
@@ -371,7 +371,7 @@ def json_ld(lang):
             {"@type": "MobileApplication", "name": "OYWA", "operatingSystem": "iOS, Android",
              "applicationCategory": "TravelApplication", "description": HOME[lang]["desc"],
              "inLanguage": [LANGS[l]["html"] for l in LANGS], "image": f"{SITE}/assets/og-image-{lang}.jpg",
-             "screenshot": [SITE + screen(lang, s) for s in ("mappa", "rapido-nome", "voto", "paesi")],
+             "screenshot": [SITE + screen(lang, s) for s in ("mappa", "timeline", "visite", "paesi")],
              "publisher": {"@id": SITE + "/#organization"}},
         ],
     }
@@ -422,7 +422,7 @@ def home(lang):
         <circle cx="40" cy="600" r="7" fill="#D2785A" opacity=".55"/>
         <path d="M552 30 l18 6 -14 12z" fill="#D2785A" opacity=".55"/>
       </svg>
-      <div class="phone p2"><img src="{screen(lang, "voto")}" alt=""></div>
+      <div class="phone p2"><img src="{screen(lang, "visite")}" alt=""></div>
       <div class="phone p1"><img src="{screen(lang, "mappa")}" alt=""></div>
       <div class="float-card f1">
         <span class="dot" style="background:var(--c-poi)">{icon("globe")}</span>
@@ -663,7 +663,7 @@ def og_images():
     for lang in LANGS:
         t = HOME[lang]
         out = ROOT / "assets" / f"og-image-{lang}.png"
-        shots = ROOT / "assets" / "screens" / (lang if lang != "it" else "")
+        shots = ROOT / "assets" / "screens"
         subprocess.run(["swift", str(script), str(ROOT), str(out), *t["og_lines"], *t["og_sub"], str(shots)], check=True)
         jpg = out.with_suffix(".jpg")
         subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "85", str(out), "--out", str(jpg)],

@@ -50,7 +50,7 @@ func phone(_ file: String, x: CGFloat, y: CGFloat, w: CGFloat, angle: CGFloat) {
     img.draw(in: screen)
     ctx.restoreGState()
 }
-phone("\(args[8])/rapido-nome.jpg", x: 700, y: 30, w: 230, angle: 7)
+phone("\(args[8])/aggiungi.jpg", x: 700, y: 30, w: 230, angle: 7)
 phone("\(args[8])/mappa.jpg", x: 900, y: 70, w: 250, angle: -4)
 
 // Testi.

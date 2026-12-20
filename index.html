@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){var m={"en": "/en/", "es": "/es/", "pt": "/pt/"};if(/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))return;var s=null;try{s=localStorage.getItem('oywa-lang')}catch(e){}var l=s||((navigator.languages&&navigator.languages[0])||navigator.language||'it').slice(0,2).toLowerCase();if(!s&&l!=='it'&&!m[l])l='en';if(l!=='it'&&m[l])location.replace(m[l]+location.hash);})();</script>
 <title>OYWA – L&#x27;app per ricordare i luoghi dei tuoi viaggi</title>
-<meta name="description" content="OYWA è l&#x27;app per salvare e ricordare i luoghi visitati in viaggio: mappa personale, inserimento rapido con il GPS, voti a timbro, paesi visitati e badge. Niente account e niente pubblicità: i dati restano sul tuo telefono.">
+<meta name="description" content="OYWA è l&#x27;app per salvare e ricordare i luoghi visitati in viaggio: mappa personale, inserimento rapido con il GPS, voti a timbro, paesi visitati, Timeline e Dream list. Niente account e niente pubblicità: i dati restano sul tuo telefono.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.oywa.it/">
 <link rel="alternate" hreflang="it" href="https://www.oywa.it/">
@@ -18,13 +18,13 @@
 <meta property="og:locale" content="it_IT">
 <meta property="og:url" content="https://www.oywa.it/">
 <meta property="og:title" content="OYWA – La storia dei tuoi viaggi, sul tuo telefono">
-<meta property="og:description" content="OYWA è l&#x27;app per salvare e ricordare i luoghi visitati in viaggio: mappa personale, inserimento rapido con il GPS, voti a timbro, paesi visitati e badge. Niente account e niente pubblicità: i dati restano sul tuo telefono.">
+<meta property="og:description" content="OYWA è l&#x27;app per salvare e ricordare i luoghi visitati in viaggio: mappa personale, inserimento rapido con il GPS, voti a timbro, paesi visitati, Timeline e Dream list. Niente account e niente pubblicità: i dati restano sul tuo telefono.">
 <meta property="og:image" content="https://www.oywa.it/assets/og-image-it.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OYWA – La storia dei tuoi viaggi, sul tuo telefono">
-<meta name="twitter:description" content="OYWA è l&#x27;app per salvare e ricordare i luoghi visitati in viaggio: mappa personale, inserimento rapido con il GPS, voti a timbro, paesi visitati e badge. Niente account e niente pubblicità: i dati restano sul tuo telefono.">
+<meta name="twitter:description" content="OYWA è l&#x27;app per salvare e ricordare i luoghi visitati in viaggio: mappa personale, inserimento rapido con il GPS, voti a timbro, paesi visitati, Timeline e Dream list. Niente account e niente pubblicità: i dati restano sul tuo telefono.">
 <meta name="twitter:image" content="https://www.oywa.it/assets/og-image-it.jpg">
 <meta name="theme-color" content="#FAF3E6">
 <link rel="icon" href="/assets/app_icon.png">
@@ -69,7 +69,7 @@
       "name": "OYWA",
       "operatingSystem": "iOS, Android",
       "applicationCategory": "TravelApplication",
-      "description": "OYWA è l'app per salvare e ricordare i luoghi visitati in viaggio: mappa personale, inserimento rapido con il GPS, voti a timbro, paesi visitati e badge. Niente account e niente pubblicità: i dati restano sul tuo telefono.",
+      "description": "OYWA è l'app per salvare e ricordare i luoghi visitati in viaggio: mappa personale, inserimento rapido con il GPS, voti a timbro, paesi visitati, Timeline e Dream list. Niente account e niente pubblicità: i dati restano sul tuo telefono.",
       "inLanguage": [
         "it",
         "en",
@@ -79,8 +79,8 @@
       "image": "https://www.oywa.it/assets/og-image-it.jpg",
       "screenshot": [
         "https://www.oywa.it/assets/screens/mappa.jpg",
-        "https://www.oywa.it/assets/screens/rapido-nome.jpg",
-        "https://www.oywa.it/assets/screens/voto.jpg",
+        "https://www.oywa.it/assets/screens/timeline.jpg",
+        "https://www.oywa.it/assets/screens/visite.jpg",
         "https://www.oywa.it/assets/screens/paesi.jpg"
       ],
       "publisher": {
@@ -111,7 +111,7 @@
 <section class="hero">
   <div class="wrap">
     <div class="reveal">
-      <span class="eyebrow">In preparazione · versione di test</span>
+      <span class="eyebrow">Versione di test aperta · presto sugli store</span>
       <h1>La storia dei tuoi viaggi, <em>sul tuo telefono<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 60 4, 120 4, 170 10 S 260 16, 297 6" fill="none" stroke="#D2785A" stroke-width="5" stroke-linecap="round" opacity=".45"/></svg></em>.</h1>
       <p class="lead">OYWA è il tuo archivio personale dei luoghi visitati: città, hotel, ristoranti, spiagge, monumenti. Non è un social e non è una guida. È la tua memoria di viaggio, in ordine e sempre con te.</p>
       <div class="actions">
@@ -127,11 +127,11 @@
         <circle cx="40" cy="600" r="7" fill="#D2785A" opacity=".55"/>
         <path d="M552 30 l18 6 -14 12z" fill="#D2785A" opacity=".55"/>
       </svg>
-      <div class="phone p2"><img src="/assets/screens/voto.jpg" alt=""></div>
+      <div class="phone p2"><img src="/assets/screens/visite.jpg" alt=""></div>
       <div class="phone p1"><img src="/assets/screens/mappa.jpg" alt=""></div>
       <div class="float-card f1">
         <span class="dot" style="background:var(--c-poi)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></span>
-        <div><b>8 paesi</b><span>11 città</span></div>
+        <div><b>6 paesi</b><span>24 città</span></div>
       </div>
       <div class="float-card f2">
         <span class="dot" style="background:#6E8259"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg></span>
@@ -155,7 +155,7 @@
     <div class="feature reveal">
       <div class="feature-media">
         <div class="blob" style="background:var(--c-aereo)"></div>
-        <div class="phone"><img src="/assets/screens/mappa.jpg" alt="La mappa di OYWA con i luoghi visitati in Europa e i filtri per categoria" loading="lazy"></div>
+        <div class="phone"><img src="/assets/screens/mappa.jpg" alt="La mappa di OYWA con i luoghi visitati a Roma e i filtri per area" loading="lazy"></div>
       </div>
       <div class="feature-text">
         <span class="eyebrow">La mappa</span>
@@ -166,7 +166,7 @@
     <div class="feature flip reveal">
       <div class="feature-media">
         <div class="blob" style="background:var(--c-colazione)"></div>
-        <div class="phone"><img src="/assets/screens/rapido-nome.jpg" alt="Inserimento rapido: dopo il voto, l&#x27;app chiede solo il nome del ristorante" loading="lazy"></div>
+        <div class="phone"><img src="/assets/screens/aggiungi.jpg" alt="La schermata Aggiungi con i tipi di luogo divisi per area: tocchi per selezionare, tieni premuto per confermare" loading="lazy"></div>
       </div>
       <div class="feature-text">
         <span class="eyebrow">Inserimento rapido</span>
@@ -177,7 +177,7 @@
     <div class="feature reveal">
       <div class="feature-media">
         <div class="blob" style="background:var(--c-hotel)"></div>
-        <div class="phone"><img src="/assets/screens/voto.jpg" alt="Il foglio di una visita con i timbri del voto e la fascia di prezzo" loading="lazy"></div>
+        <div class="phone"><img src="/assets/screens/visite.jpg" alt="Le visite di un luogo, dal 2023 al 2026, ognuna con il suo timbro del voto" loading="lazy"></div>
       </div>
       <div class="feature-text">
         <span class="eyebrow">Il voto a timbro</span>
@@ -191,9 +191,9 @@
         <div class="phone"><img src="/assets/screens/paesi.jpg" alt="La schermata dei paesi visitati con la mappa del mondo e le percentuali per continente" loading="lazy"></div>
       </div>
       <div class="feature-text">
-        <span class="eyebrow">Paesi e badge</span>
+        <span class="eyebrow">Paesi e Timeline</span>
         <h3>Guarda crescere il tuo planisfero.</h3>
-        <p>I paesi che hai visitato si colorano sulla mappa del mondo, con la percentuale per ogni continente. Le categorie sbloccano badge a tre livelli: Timbro, Visto e Lasciapassare.</p><p><a href="/funzioni.html">Tutte le funzioni →</a></p>
+        <p>I paesi che hai visitato si colorano sulla mappa del mondo, con la percentuale per ogni continente. La Timeline ripercorre anno per anno i tuoi viaggi e i tuoi luoghi.</p><p><a href="/funzioni.html">Tutte le funzioni →</a></p>
       </div>
     </div>
 
@@ -209,7 +209,7 @@
       <p>Colori pastello, forme morbide e timbri: un archivio che hai voglia di aprire.</p>
     </div>
   </div>
-  <div class="gallery reveal" tabindex="0"><figure><div class="phone"><img src="/assets/screens/splash.jpg" alt="Schermata di avvio di OYWA con l&#x27;illustrazione del passaporto" loading="lazy"></div><figcaption>Benvenuto<span>Il tuo passaporto dei viaggi</span></figcaption></figure><figure><div class="phone"><img src="/assets/screens/mappa.jpg" alt="Mappa con i luoghi visitati" loading="lazy"></div><figcaption>Mappa<span>Filtri per categoria</span></figcaption></figure><figure><div class="phone"><img src="/assets/screens/aggiungi.jpg" alt="Schermata Aggiungi con le icone per l&#x27;inserimento rapido" loading="lazy"></div><figcaption>Aggiungi<span>Tieni premuto e salva</span></figcaption></figure><figure><div class="phone"><img src="/assets/screens/rapido-voto.jpg" alt="Scelta del voto durante l&#x27;inserimento rapido" loading="lazy"></div><figcaption>Inserimento rapido<span>Scegli il voto</span></figcaption></figure><figure><div class="phone"><img src="/assets/screens/rapido-nome.jpg" alt="L&#x27;app chiede solo il nome del luogo" loading="lazy"></div><figcaption>Solo il nome<span>Il resto lo fa il GPS</span></figcaption></figure><figure><div class="phone"><img src="/assets/screens/scheda.jpg" alt="Scheda rapida del Pantheon sulla mappa di Roma" loading="lazy"></div><figcaption>Scheda luogo<span>Apri o raggiungi</span></figcaption></figure><figure><div class="phone"><img src="/assets/screens/luoghi.jpg" alt="Elenco dei luoghi con icone e timbri" loading="lazy"></div><figcaption>I miei luoghi<span>Cerca, filtra, esporta</span></figcaption></figure><figure><div class="phone"><img src="/assets/screens/voto.jpg" alt="Voto a timbro di una visita" loading="lazy"></div><figcaption>Visita<span>Voto e prezzo</span></figcaption></figure><figure><div class="phone"><img src="/assets/screens/viaggi.jpg" alt="Elenco dei viaggi" loading="lazy"></div><figcaption>Viaggi<span>Raggruppa le visite</span></figcaption></figure><figure><div class="phone"><img src="/assets/screens/paesi.jpg" alt="Paesi visitati nel mondo" loading="lazy"></div><figcaption>Paesi<span>Per continente</span></figcaption></figure><figure><div class="phone"><img src="/assets/screens/badge.jpg" alt="Badge sbloccati" loading="lazy"></div><figcaption>Badge<span>Timbro, Visto, Lasciapassare</span></figcaption></figure></div>
+  <div class="gallery reveal" tabindex="0"><figure><div class="phone"><img src="/assets/screens/mappa.jpg" alt="La mappa con i luoghi visitati a Roma" loading="lazy"></div><figcaption>Mappa<span>Visitati e Dream list</span></figcaption></figure><figure><div class="phone"><img src="/assets/screens/timeline.jpg" alt="La Timeline con viaggi e luoghi del 2026" loading="lazy"></div><figcaption>Timeline<span>Anno per anno</span></figcaption></figure><figure><div class="phone"><img src="/assets/screens/visite.jpg" alt="Le visite di un luogo con i timbri del voto" loading="lazy"></div><figcaption>Visite<span>Ogni ritorno, il suo voto</span></figcaption></figure><figure><div class="phone"><img src="/assets/screens/aggiungi.jpg" alt="La schermata Aggiungi con i tipi di luogo per area" loading="lazy"></div><figcaption>Aggiungi<span>Tieni premuto e salva</span></figcaption></figure><figure><div class="phone"><img src="/assets/screens/viaggi.jpg" alt="Elenco dei viaggi" loading="lazy"></div><figcaption>Viaggi<span>Raggruppa le visite</span></figcaption></figure><figure><div class="phone"><img src="/assets/screens/paesi.jpg" alt="Paesi visitati nel mondo" loading="lazy"></div><figcaption>Paesi<span>Per continente</span></figcaption></figure></div>
   <div class="gallery-nav">
     <button type="button" data-gallery="prev" aria-label="Schermata precedente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
     <button type="button" data-gallery="next" aria-label="Schermata successiva"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
@@ -236,7 +236,7 @@
       <span class="eyebrow">FAQ</span>
       <h2>Domande frequenti</h2>
     </div>
-    <div class="faq reveal"><details class="faq-item" id="cos-e"><summary>Cos&#x27;è OYWA?</summary><p>Un&#x27;app per salvare e ricordare i luoghi visitati in viaggio (città, ristoranti, hotel, spiagge, monumenti) su una mappa personale, con voti, viaggi, paesi visitati e badge.</p></details><details class="faq-item" id="account"><summary>Serve un account?</summary><p>No. Apri l&#x27;app e inizi subito: niente registrazione, email o password.</p></details><details class="faq-item" id="dati"><summary>Dove finiscono i miei dati?</summary><p>Restano solo sul tuo telefono. OYWA non ha server che li raccolgono e non li vede nessuno.</p></details><details class="faq-item" id="prezzo"><summary>Quanto costa?</summary><p>La versione di test è gratuita. Il prezzo della versione definitiva sarà comunicato al lancio, senza abbonamenti né pubblicità.</p></details><details class="faq-item" id="uscita"><summary>Quando esce? Su quali telefoni funziona?</summary><p>Sarà disponibile per iPhone e Android. La versione di test è prevista entro la fine di ottobre 2026: puoi iscriverti dai pulsanti del sito.</p></details><details class="faq-item" id="test"><summary>Come partecipo alla versione di test?</summary><p>Tocca «Prova su iPhone» o «Prova su Android», scrivi il tuo nome e premi Invia: si apre la mail già compilata (da computer puoi usare anche Gmail o Outlook). Ti avvisiamo quando la versione di test è pronta e ti mandiamo le istruzioni per installarla.</p></details></div>
+    <div class="faq reveal"><details class="faq-item" id="cos-e"><summary>Cos&#x27;è OYWA?</summary><p>Un&#x27;app per salvare e ricordare i luoghi visitati in viaggio (città, ristoranti, hotel, spiagge, monumenti) su una mappa personale, con voti, viaggi, paesi visitati, Timeline e Dream list.</p></details><details class="faq-item" id="account"><summary>Serve un account?</summary><p>No. Apri l&#x27;app e inizi subito: niente registrazione, email o password.</p></details><details class="faq-item" id="dati"><summary>Dove finiscono i miei dati?</summary><p>Restano solo sul tuo telefono. OYWA non ha server che li raccolgono e non li vede nessuno.</p></details><details class="faq-item" id="prezzo"><summary>Quanto costa?</summary><p>OYWA si scarica gratis e la versione gratuita non scade: tiene fino a 10 luoghi, 2 visite per luogo, 1 viaggio e 3 persone. OYWA Unlimited toglie tutti i limiti con un solo acquisto, per sempre, e tieni tutto quello che hai già inserito: 6,99 €, con il prezzo di lancio di 4,99 € fino al 15 gennaio 2027. Niente abbonamenti né pubblicità. Il prezzo esatto nel tuo paese lo vedi nello store.</p></details><details class="faq-item" id="uscita"><summary>Quando esce? Su quali telefoni funziona?</summary><p>Funziona su iPhone e Android. La versione di test è già aperta e puoi iscriverti dai pulsanti del sito; l&#x27;uscita sull&#x27;App Store e su Google Play è prevista a breve.</p></details><details class="faq-item" id="test"><summary>Come partecipo alla versione di test?</summary><p>Tocca «Prova su iPhone» o «Prova su Android», scrivi il tuo nome e premi Invia: si apre la mail già compilata (da computer puoi usare anche Gmail o Outlook). Ti mandiamo l&#x27;invito e le istruzioni per installarla.</p></details></div>
     <p class="faq-more reveal"><a class="btn ghost" href="/faq/">Tutte le domande →</a></p>
   </div>
 </section>
@@ -259,7 +259,7 @@
     <div class="cta reveal">
       <div>
         <h2>Vuoi provarla per primo?</h2>
-        <p>Stiamo preparando la versione di test per iPhone e Android. Scrivici: ti avvisiamo appena è pronta. Puoi usare lo stesso indirizzo anche per qualsiasi domanda.</p>
+        <p>La versione di test per iPhone e Android è aperta. Scrivici e ti mandiamo l&#x27;invito per installarla. Puoi usare lo stesso indirizzo anche per qualsiasi domanda.</p>
       </div>
       <div class="cta-actions" role="group" aria-label="Partecipa alla versione di test"><a class="btn btn-os" href="mailto:staff@oywa.it?subject=Voglio%20provare%20OYWA%20%E2%80%93%20iOS&body=Ciao%21%20Vorrei%20partecipare%20alla%20versione%20di%20test%20di%20OYWA.%0ASistema%20operativo%3A%20iOS%0ANome%3A%20" data-os="ios"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 2.5c.1 1.1-.3 2.2-1 3-.7.8-1.8 1.4-2.8 1.3-.1-1.1.4-2.2 1-2.9.7-.8 1.9-1.4 2.8-1.4z"/><path d="M19.6 17.1c-.5 1.1-.7 1.6-1.4 2.6-.9 1.4-2.2 3.1-3.8 3.1-1.4 0-1.8-.9-3.7-.9s-2.3.9-3.7.9c-1.6 0-2.8-1.6-3.7-2.9-2.6-3.9-2.8-8.5-1.2-10.9 1.1-1.7 2.9-2.7 4.6-2.7s2.8.9 4.2.9c1.4 0 2.2-.9 4.2-.9 1.5 0 3.1.8 4.2 2.2-3.7 2-3.1 7.3.3 8.6z"/></svg>Prova su iPhone</a><a class="btn btn-os" href="mailto:staff@oywa.it?subject=Voglio%20provare%20OYWA%20%E2%80%93%20Android&body=Ciao%21%20Vorrei%20partecipare%20alla%20versione%20di%20test%20di%20OYWA.%0ASistema%20operativo%3A%20Android%0ANome%3A%20" data-os="android"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1A11 11 0 0 0 12 8a11 11 0 0 0-4.9 1.1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A9.6 9.6 0 0 0 1.5 17h21a9.6 9.6 0 0 0-4.9-7.5zM7 14.3a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2zm10 0a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2z"/></svg>Prova su Android</a></div>
     </div>
