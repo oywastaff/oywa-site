@@ -103,3 +103,51 @@ if (dialog && typeof dialog.showModal === 'function') {
     } catch (err) { /* appunti non disponibili: l'indirizzo resta visibile e selezionabile */ }
   });
 }
+
+// "Avvisami quando esce": email + telefono facoltativo + consenso (casella non spuntata).
+// I dati vanno a un'app web di Google Apps Script che li scrive in un Foglio Google privato.
+const notify = document.getElementById('notify-dialog');
+if (notify && typeof notify.showModal === 'function') {
+  const form = notify.querySelector('[data-notify-form]');
+  const email = form.querySelector('input[name="email"]');
+  const consent = form.querySelector('input[name="consent"]');
+  const send = form.querySelector('[data-notify-send]');
+  const msg = form.querySelector('[data-notify-msg]');
+  const valid = () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim()) && consent.checked;
+  const update = () => { send.disabled = !valid(); };
+  const say = (text) => { msg.textContent = text; msg.hidden = !text; };
+  email.addEventListener('input', update);
+  consent.addEventListener('change', update);
+
+  document.querySelectorAll('[data-notify]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      say('');
+      form.querySelectorAll('input, button').forEach((el) => { el.disabled = false; });
+      update();
+      notify.showModal();
+      email.focus();
+    });
+  });
+  notify.querySelector('[data-notify-cancel]').addEventListener('click', () => notify.close());
+  notify.addEventListener('click', (e) => { if (e.target === notify) notify.close(); });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!valid()) return;
+    const data = new URLSearchParams(new FormData(form));
+    data.set('email', email.value.trim());
+    send.disabled = true;
+    try {
+      if (!form.action || form.getAttribute('action') === '') throw new Error('no endpoint');
+      // no-cors: Apps Script non manda le intestazioni CORS; la risposta non è leggibile ma la richiesta arriva.
+      await fetch(form.action, { method: 'POST', mode: 'no-cors', body: data });
+      say(msg.dataset.ok);
+      form.querySelectorAll('input').forEach((el) => { el.disabled = true; });
+      notify.querySelector('[data-notify-cancel]').disabled = false;
+    } catch (err) {
+      say(msg.dataset.err);
+      send.disabled = false;
+    }
+  });
+}

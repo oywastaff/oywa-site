@@ -23,6 +23,9 @@ from legal import COOKIE, PRIVACY, TERMS, TOC, TRANSLATION_NOTE, UPDATED  # noqa
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://www.oywa.it"
 EMAIL = "staff@oywa.it"
+# Indirizzo del modulo "Avvisami quando esce": un'app web di Google Apps Script collegata a un
+# Foglio Google privato del titolare (le email non sono mai pubblicate sul sito).
+NOTIFY_ENDPOINT = ""
 # Canale TikTok per lingua: il portoghese ha un canale dedicato.
 TIKTOK_HANDLES = {"it": "oywa_travel", "en": "oywa_travel", "es": "oywa_travel", "pt": "oywa_viagens"}
 
@@ -32,7 +35,7 @@ def tiktok(lang):
 
 
 TIKTOK_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.3v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7a4.6 4.6 0 0 1-4.4-4.7z"/></svg>'
-ASSET_VERSION = "9"
+ASSET_VERSION = "10"
 LASTMOD = "2026-12-20"
 
 ICONS = {
@@ -194,7 +197,7 @@ def header(lang, page):
     {link("faq", FAQ[lang]["nav"], "nav-faq")}
     {link("privacy", c["nav_privacy"], "nav-privacy")}
     {lang_switcher(lang, page)}
-    <a class="btn" href="{url(lang, "home")}#beta">{esc(c["cta_beta"])}</a>
+    <button type="button" class="btn" data-notify>{icon("mail")}{esc(c["notify_short"])}</button>
   </nav>
 </div></header>
 """
@@ -224,6 +227,7 @@ def footer(lang):
 </div></footer>
 
 {beta_dialog(lang)}
+{notify_dialog(lang)}
 <script src="/main.js?v={ASSET_VERSION}"></script>
 </body>
 </html>
@@ -294,6 +298,44 @@ def beta_dialog(lang):
 </dialog>"""
 
 
+def main_buttons(lang, cls="btn"):
+    """Pulsante principale "Avvisami quando esce" e, accanto, la versione di test (solo Android)."""
+    c = COMMON[lang]
+    notify = f'<button type="button" class="{cls}" data-notify>{icon("mail")}{esc(c["notify_btn"])}</button>'
+    android = (f'<a class="{cls} ghost btn-os" href="{mailto(lang, "android")}" data-os="android">'
+               f'{OS_ICONS["android"]}{esc(c["btn_android"])}</a>')
+    return notify + android
+
+
+def notify_dialog(lang):
+    """Finestra "Avvisami quando esce" (vedi main.js): email, telefono facoltativo e consenso.
+    La casella del consenso parte NON spuntata: GDPR (Italia, Spagna) e LGPD (Brasile) non
+    considerano valido un consenso dato con una casella già selezionata."""
+    c = COMMON[lang]
+    consent = esc(c["n_consent"]).replace("{link}", f'<a href="{url(lang, "privacy")}#avviso" target="_blank">{esc(c["n_link"])}</a>')
+    radios = "".join(
+        f'<label class="notify-os"><input type="radio" name="os" value="{v}">{OS_ICONS[v]}{esc(lbl)}</label>'
+        for v, lbl in (("ios", "iPhone"), ("android", "Android"))
+    )
+    return f"""<dialog class="beta-dialog" id="notify-dialog" aria-labelledby="notify-title">
+  <form class="beta-form" data-notify-form action="{NOTIFY_ENDPOINT}" method="post" novalidate>
+    <h2 id="notify-title">{esc(c["n_title"])}</h2>
+    <p class="beta-note">{esc(c["n_p"])}</p>
+    <label for="notify-email">{esc(c["n_email"])}</label>
+    <input id="notify-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="{esc(c["n_placeholder"])}">
+    <fieldset class="notify-phone"><legend>{esc(c["n_phone"])}</legend>{radios}</fieldset>
+    <label class="notify-consent"><input type="checkbox" name="consent" value="yes" required><span>{consent}</span></label>
+    <input class="notify-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="lang" value="{lang}">
+    <p class="beta-note notify-msg" data-notify-msg role="status" hidden data-ok="{esc(c["n_ok"])}" data-err="{esc(c["n_err"])}"></p>
+    <div class="beta-actions">
+      <button type="button" class="btn ghost" data-notify-cancel>{esc(c["dlg_cancel"])}</button>
+      <button type="submit" class="btn" data-notify-send disabled>{icon("send")}{esc(c["n_submit"])}</button>
+    </div>
+  </form>
+</dialog>"""
+
+
 def faq_list(items):
     return "".join(
         f'<details class="faq-item" id="{fid}"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>'
@@ -349,7 +391,7 @@ def cta(lang, title, text, anchor=False):
         <h2>{esc(title)}</h2>
         <p>{esc(text)}</p>
       </div>
-      <div class="cta-actions" role="group" aria-label="{esc(COMMON[lang]["beta_aria"])}">{os_buttons(lang)}</div>
+      <div class="cta-actions" role="group" aria-label="{esc(COMMON[lang]["notify_btn"])}">{main_buttons(lang)}</div>
     </div>
   </div>
 </section>
@@ -410,7 +452,7 @@ def home(lang):
       <h1>{esc(t["h1"])} <em>{esc(t["h1_em"])}<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 60 4, 120 4, 170 10 S 260 16, 297 6" fill="none" stroke="#D2785A" stroke-width="5" stroke-linecap="round" opacity=".45"/></svg></em>.</h1>
       <p class="lead">{esc(t["lead"])}</p>
       <div class="actions">
-        {os_buttons(lang)}
+        {main_buttons(lang)}
         <a class="btn ghost" href="{url(lang, "features")}">{esc(t["btn_features"])}</a>
       </div>
       <ul class="chips">{chips}</ul>

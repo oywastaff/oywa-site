@@ -456,3 +456,17 @@ section { padding: 110px 0; }
 }
 .beta-copy:hover { background: #EADCC4; }
 .beta-form[hidden] { display: none; }
+
+/* ---------- Finestra "Avvisami quando esce" ---------- */
+.notify-phone { border: 0; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; }
+.notify-phone legend { font-weight: 600; font-size: .95rem; padding: 0; margin-bottom: 8px; }
+.notify-os { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px #D9CBB3; cursor: pointer; font-weight: 500 !important; }
+.notify-os svg { width: 17px; height: 17px; }
+.notify-os input { margin: 0; accent-color: var(--accent); }
+.notify-os:has(input:checked) { box-shadow: inset 0 0 0 2px var(--accent); }
+.notify-consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400 !important; font-size: .88rem !important; color: var(--muted); line-height: 1.5; margin-top: 4px; }
+.notify-consent input { width: 18px; height: 18px; margin: 2px 0 0; flex: none; accent-color: var(--accent); padding: 0; }
+.notify-consent a { color: var(--ink); text-decoration: underline; }
+.notify-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.notify-msg { color: var(--ink); font-weight: 600; }
+button.btn { font-family: inherit; border: 0; cursor: pointer; }
