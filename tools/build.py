@@ -35,7 +35,9 @@ def tiktok(lang):
 
 
 TIKTOK_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 2h-3.3v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.1a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.4 1.4V6.7a4.6 4.6 0 0 1-4.4-4.7z"/></svg>'
-ASSET_VERSION = "10"
+INSTAGRAM = "https://www.instagram.com/oywa_travel/"
+INSTAGRAM_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
+ASSET_VERSION = "11"
 LASTMOD = "2026-12-20"
 
 ICONS = {
@@ -216,6 +218,7 @@ def footer(lang):
     <a href="{url(lang, "privacy")}">{esc(c["privacy"])}</a>
     <a href="mailto:{EMAIL}">{esc(c["contacts"])}</a>
     <a class="social" href="{tiktok(lang)}" target="_blank" rel="noopener" aria-label="{esc(c["tt_label"])}">{TIKTOK_ICON}TikTok</a>
+    <a class="social" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="{esc(c["ig_label"])}">{INSTAGRAM_ICON}Instagram</a>
   </nav>
   <div class="legal">
     <span>© 2026 OYWA</span>
@@ -373,7 +376,7 @@ def json_ld(lang):
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "Organization", "@id": SITE + "/#organization", "name": "OYWA", "url": SITE + "/",
-             "logo": SITE + "/assets/app_icon.png", "email": EMAIL, "sameAs": sorted({tiktok(l) for l in LANGS})},
+             "logo": SITE + "/assets/app_icon.png", "email": EMAIL, "sameAs": sorted({tiktok(l) for l in LANGS}) + [INSTAGRAM]},
             {"@type": "WebSite", "@id": SITE + "/#website", "name": "OYWA", "url": SITE + "/",
              "inLanguage": [LANGS[l]["html"] for l in LANGS], "publisher": {"@id": SITE + "/#organization"}},
             {"@type": "MobileApplication", "name": "OYWA", "operatingSystem": "iOS, Android",
@@ -484,7 +487,10 @@ def home(lang):
         <h2>{esc(c["tt_h2"])}</h2>
         <p>{esc(c["tt_p"])}</p>
       </div>
-      <a class="btn" href="{tiktok(lang)}" target="_blank" rel="noopener">{TIKTOK_ICON}{esc(c["tt_btn"])}</a>
+      <div class="tt-actions">
+        <a class="btn" href="{tiktok(lang)}" target="_blank" rel="noopener">{TIKTOK_ICON}{esc(c["tt_btn"])}</a>
+        <a class="btn" href="{INSTAGRAM}" target="_blank" rel="noopener">{INSTAGRAM_ICON}{esc(c["ig_btn"])}</a>
+      </div>
     </div>
   </div>
 </section>

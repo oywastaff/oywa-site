@@ -470,3 +470,6 @@ section { padding: 110px 0; }
 .notify-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .notify-msg { color: var(--ink); font-weight: 600; }
 button.btn { font-family: inherit; border: 0; cursor: pointer; }
+.tt-actions { display: flex; flex-direction: column; gap: 10px; }
+.tt-actions .btn { justify-content: center; }
+@media (max-width: 760px) { .tt-actions { width: 100%; } }
