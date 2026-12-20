@@ -226,7 +226,6 @@ def footer(lang):
   </div>
 </div></footer>
 
-{beta_dialog(lang)}
 {notify_dialog(lang)}
 <script src="/main.js?v={ASSET_VERSION}"></script>
 </body>
@@ -265,46 +264,13 @@ def feature_row(row, flip, lang):
 """
 
 
-def beta_dialog(lang):
-    """Finestra della versione di test (vedi main.js): passo 1 chiede il nome; passo 2, solo da
-    computer, fa scegliere come inviare la mail (Gmail, Outlook, app di posta o indirizzo da copiare)."""
-    c = COMMON[lang]
-    mail_icon = icon("mail")
-    return f"""<dialog class="beta-dialog" id="beta-dialog" aria-labelledby="beta-title">
-  <form method="dialog" class="beta-form" data-step="1">
-    <h2 id="beta-title">{esc(c["dlg_title"])}</h2>
-    <p class="beta-os">{esc(c["dlg_os"])}: <b data-os-label></b></p>
-    <label for="beta-name">{esc(c["dlg_name"])}</label>
-    <input id="beta-name" name="name" type="text" autocomplete="name" maxlength="60" required placeholder="{esc(c["dlg_placeholder"])}">
-    <p class="beta-note">{esc(c["dlg_note"])}</p>
-    <div class="beta-actions">
-      <button type="button" class="btn ghost" data-beta-cancel>{esc(c["dlg_cancel"])}</button>
-      <button type="submit" class="btn" data-beta-send disabled>{icon("send")}{esc(c["dlg_send"])}</button>
-    </div>
-  </form>
-  <div class="beta-form" data-step="2" hidden>
-    <h2>{esc(c["dlg2_title"])}</h2>
-    <p class="beta-note">{esc(c["dlg2_note"])}</p>
-    <div class="beta-choices">
-      <a class="btn" data-beta-gmail target="_blank" rel="noopener">{mail_icon}{esc(c["dlg_gmail"])}</a>
-      <a class="btn" data-beta-outlook target="_blank" rel="noopener">{mail_icon}{esc(c["dlg_outlook"])}</a>
-      <a class="btn ghost" data-beta-app>{esc(c["dlg_app"])}</a>
-    </div>
-    <p class="beta-other">{esc(c["dlg_other"])} <b>{EMAIL}</b> <button type="button" class="beta-copy" data-beta-copy data-copied="{esc(c["dlg_copied"])}">{esc(c["dlg_copy"])}</button><br>{esc(c["dlg_subject"])} <b data-beta-subject></b></p>
-    <div class="beta-actions">
-      <button type="button" class="btn ghost" data-beta-back>{esc(c["dlg_back"])}</button>
-    </div>
-  </div>
-</dialog>"""
-
-
 def main_buttons(lang, cls="btn"):
-    """Pulsante principale "Avvisami quando esce" e, accanto, la versione di test (solo Android)."""
+    """Due pulsanti "Avvisami": iPhone e Android. Aprono la stessa finestra con il telefono già scelto."""
     c = COMMON[lang]
-    notify = f'<button type="button" class="{cls}" data-notify>{icon("mail")}{esc(c["notify_btn"])}</button>'
-    android = (f'<a class="{cls} ghost btn-os" href="{mailto(lang, "android")}" data-os="android">'
-               f'{OS_ICONS["android"]}{esc(c["btn_android"])}</a>')
-    return notify + android
+    return "".join(
+        f'<button type="button" class="{cls} btn-os" data-notify="{os}">{OS_ICONS[os]}{esc(c["notify_" + os])}</button>'
+        for os in ("ios", "android")
+    )
 
 
 def notify_dialog(lang):

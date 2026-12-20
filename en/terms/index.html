@@ -95,32 +95,6 @@
   </div>
 </div></footer>
 
-<dialog class="beta-dialog" id="beta-dialog" aria-labelledby="beta-title">
-  <form method="dialog" class="beta-form" data-step="1">
-    <h2 id="beta-title">Join the test version</h2>
-    <p class="beta-os">Operating system: <b data-os-label></b></p>
-    <label for="beta-name">Your name</label>
-    <input id="beta-name" name="name" type="text" autocomplete="name" maxlength="60" required placeholder="E.g. Emma">
-    <p class="beta-note">Your email app will open with the message ready: just press Send.</p>
-    <div class="beta-actions">
-      <button type="button" class="btn ghost" data-beta-cancel>Cancel</button>
-      <button type="submit" class="btn" data-beta-send disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Send</button>
-    </div>
-  </form>
-  <div class="beta-form" data-step="2" hidden>
-    <h2>How do you want to send your request?</h2>
-    <p class="beta-note">A ready-made email opens: check it and press Send.</p>
-    <div class="beta-choices">
-      <a class="btn" data-beta-gmail target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Open in Gmail</a>
-      <a class="btn" data-beta-outlook target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Open in Outlook</a>
-      <a class="btn ghost" data-beta-app>Use the computer&#x27;s email app</a>
-    </div>
-    <p class="beta-other">Using another service? Write to <b>staff@oywa.it</b> <button type="button" class="beta-copy" data-beta-copy data-copied="Address copied">Copy the address</button><br>with the subject <b data-beta-subject></b></p>
-    <div class="beta-actions">
-      <button type="button" class="btn ghost" data-beta-back>Back</button>
-    </div>
-  </div>
-</dialog>
 <dialog class="beta-dialog" id="notify-dialog" aria-labelledby="notify-title">
   <form class="beta-form" data-notify-form action="" method="post" novalidate>
     <h2 id="notify-title">Notify me at launch</h2>
