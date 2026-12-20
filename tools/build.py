@@ -25,7 +25,7 @@ SITE = "https://www.oywa.it"
 EMAIL = "staff@oywa.it"
 # Indirizzo del modulo "Avvisami quando esce": un'app web di Google Apps Script collegata a un
 # Foglio Google privato del titolare (le email non sono mai pubblicate sul sito).
-NOTIFY_ENDPOINT = ""
+NOTIFY_ENDPOINT = "https://script.google.com/macros/s/AKfycbyiRPWNh2pVrDS8zmjeSsAoXaGuZEPLi9LNygqjFMYdyHCUILh3By6C8MMlOuks6yHp/exec"
 # Canale TikTok per lingua: il portoghese ha un canale dedicato.
 TIKTOK_HANDLES = {"it": "oywa_travel", "en": "oywa_travel", "es": "oywa_travel", "pt": "oywa_viagens"}
 
